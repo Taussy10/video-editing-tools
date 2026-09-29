@@ -1,6 +1,6 @@
 param(
     [string]$InputImage = "",
-    [int]$BorderWidth = 15,
+    [int]$BorderWidth = 5,
     [int]$ShadowOpacity = 50,
     [int]$ShadowSigma = 15
 )
@@ -13,7 +13,9 @@ function Generate-Stacked($path) {
         return
     }
     
-    $OutputImage = [System.IO.Path]::ChangeExtension($path, "_stacked.png")
+    $dir = [System.IO.Path]::GetDirectoryName($path)
+    $name = [System.IO.Path]::GetFileNameWithoutExtension($path)
+    $OutputImage = Join-Path $dir "$name-stacked.png"
 
     $args = @(
         $path,
