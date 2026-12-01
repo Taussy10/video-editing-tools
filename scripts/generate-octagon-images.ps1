@@ -13,7 +13,7 @@ function Generate-Octagon($path) {
         return
     }
     
-    $OutputImage = [System.IO.Path]::ChangeExtension($path, "_octagon.png")
+    $OutputImage = [System.IO.Path]::ChangeExtension($path, "-octagon.png")
     
     $cut = [math]::Round($Size * 0.29289)
     $rem = $Size - $cut
